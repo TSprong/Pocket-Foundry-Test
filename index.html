@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf8f3">
+<title>Pocket Foundry | Build your squad</title>
+<meta name="description" content="Pick three fighters from robots and fantasy characters and take them into a live 3v3 arena.">
+<link rel="stylesheet" href="style.css?v=deployment">
+<link rel="stylesheet" href="scrap.css?v=deployment">
+<script src="engine.js" defer></script>
+<script src="robots3d.js?v=body-motion" defer></script>
+<script src="scrap.js?v=deployment" defer></script>
+<script src="folklore.js?v=deployment" defer></script>
+<script src="brawl.js?v=deployment" defer></script>
+<script src="scrap-ui.js?v=deployment" defer></script>
+</head>
+<body class="scrapPage">
+<main class="scrapShell">
+ <header class="scrapHeader"><div class="stamp"><span class="dot"></span> ZABOT <span class="sub">/ GAME LAB</span></div><span class="liveBadge">LIVE 3v3</span></header>
+ <div class="scrapTitle"><div><div class="kicker">MACHINES MEET MAGIC</div><h1>Pocket <em>Foundry</em></h1><p>Pick three fighters. Decide where they start.</p></div><div class="scrapTeams"><span class="teamA">YOU</span><span class="vsLabel">VS</span><span class="teamB">CPU</span></div></div>
+ <section id="draft" class="draftPanel" aria-labelledby="draftTitle">
+  <div class="draftTop"><div><span class="kicker">SQUAD SELECT</span><h2 id="draftTitle" tabindex="-1">Build your squad</h2></div><strong id="draftCount" class="liveBadge">0 / 3 PICKED</strong></div>
+  <div id="draftCards" class="draftCards"></div>
+  <div class="draftReady">
+   <div><span class="kicker">YOUR TEAM</span><p id="draftSelection" role="status">No fighters picked.</p><button id="starter" class="plainPick">Pick a mixed starter squad</button></div>
+   <label for="rival">CPU opponent<select id="rival"></select><small id="rivalTeam"></small></label>
+   <div class="draftLaunch"><button id="start" class="primary" disabled>Place fighters</button><label><input type="checkbox" id="coach" checked> Tutorial pause</label></div>
+  </div>
+ </section>
+ <section id="deploy" class="draftPanel" aria-labelledby="deployTitle" hidden>
+  <div class="draftTop"><div><span class="kicker">STEP 2 / DEPLOYMENT</span><h2 id="deployTitle" tabindex="-1">Set your starting positions</h2></div><strong id="deployCount" class="liveBadge">0 / 3 PLACED</strong></div>
+  <div class="deployLayout">
+   <div class="deploySide">
+    <p>Choose a fighter, then tap a spot on the green half. Select a placed fighter to move them.</p>
+    <div id="deployRoster" class="deployRoster" aria-label="Fighters to place"></div>
+    <p class="depStatus" id="deployMsg" role="status"></p>
+    <div class="deployActions"><button id="draftBack">Edit squad</button><button id="clearTiles">Clear spots</button></div>
+   </div>
+   <div class="deployGround">
+    <div id="arenaMap" class="arenaMap" role="group" aria-label="Top-down starting positions">
+     <div class="mapLine" aria-hidden="true"></div><span class="mapName mapOwn" aria-hidden="true">YOU</span><span class="mapName mapCpu" aria-hidden="true">CPU</span>
+     <div id="mapCpu" class="mapCpuPins" aria-hidden="true"></div>
+    </div>
+    <p class="depLegend" id="depRival"></p>
+   </div>
+  </div>
+  <div class="deployStart"><p><strong>Tip:</strong> Place a brawler toward the center or send a flanker down the edge.</p><button id="fightStart" class="primary" disabled>Start fight</button></div>
+ </section>
+ <div id="fightView" hidden>
+ <section class="scrapArena" aria-label="Fight">
+  <div class="scrapTop"><strong id="roundState">LIVE</strong><span id="clock">0:32</span><div class="scrapTools"><button id="hud" aria-pressed="false">Show stats</button><button id="orbit">Rotate view</button><button id="motion" aria-pressed="true">Motion: on</button></div></div>
+  <canvas id="ring" role="img" aria-label="3D circular battle arena: your green team against the CPU pink team"></canvas>
+  <div class="scrapCallout"><div><strong id="callTitle" tabindex="-1"></strong><p id="callBody" aria-live="polite"></p></div><button id="go" class="primary" hidden>Resume fight</button></div>
+ </section>
+ <section class="scrapOrder" aria-label="Battle commands">
+  <div class="scrapBattery"><span class="tag">COMMAND ENERGY</span><strong id="power" aria-label="2 energy">◆◆ 2</strong></div>
+  <button class="scrapCommand protect" id="protect" disabled><span>1 · Reposition</span><strong id="protectTitle">Protect</strong><small id="protectText"></small></button>
+  <button class="scrapCommand shield" id="shield" disabled><span>2 · Defend</span><strong id="shieldTitle">Shield</strong><small id="shieldText"></small></button>
+ </section>
+ <div class="scrapFooter"><p id="roles"></p><button id="reset">Edit deployment</button></div>
+ </div>
+</main></body>
+</html>
